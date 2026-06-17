@@ -1,5 +1,7 @@
 /**Binary Search --
  *              only applied to sorted data strcture
+ *              time complixity O(log n)
+ *              space complixity O(1)
  */
 
 function binarySearch(array,target){
