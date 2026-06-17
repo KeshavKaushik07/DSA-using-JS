@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undo Redo App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f6f9;
+        }
+        .main{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .show_happen{
+            display: flex;
+            width: 500px;
+            height: 50px;
+            visibility:hidden;
+            /* background-color: greenyellow; */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            font-size: x-large;
+            font: bold;
+            transition: 0.2s;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input {
+            width: 100%;
+            min-height: 220px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input:focus {
+            border-color: #4f46e5;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .undo-btn {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .redo-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="container">
+        <h2>Undo / Redo Notes</h2>
+
+        <textarea class="input" placeholder="Start typing..."></textarea>
+
+        <div class="btn-container">
+            <button onclick="undo()" class="undo-btn">Undo</button>
+            <button onclick="redo()" class="redo-btn">Redo</button>
+            <button onclick="reset()" class="reset-btn">Reset</button>
+        </div>
+    </div>
+    <div class="show_happen">
+dd
+    </div>
+    </div>
+    <script>
+        let input = document.querySelector(".input");
+        let showDiv = document.querySelector(".show_happen")
+
+        let undoData = [];
+        let deleteData = [];
+
+        input.addEventListener("keydown",(e)=>{
+            if(e.key == "Backspace"){
+                if(input.value.length == 0){
+                    showDiv.style.background = "red";
+                showDiv.style.visibility = "visible"
+                showDiv.textContent = "Nothing to Delete !"
+                }else{
+                    deleteData.push(input.value.split("").pop()) ;
+                }
+
+            }
+        })
+
+        function undo() {
+            let data = input.value.split("");
+
+            if(deleteData.length == 0){
+                if (data.length == 0) {
+                console.log("empty Field");
+                showDiv.style.background = "red";
+                showDiv.style.visibility = "visible"
+                showDiv.textContent = "Input Filed is Empty !"
+
+                return;
+            }
+
+            undoData.push(data.pop());
+            input.value = data.join("");
+            }else{
+        
+            }
+        }
+
+        function redo() {
+            let data = input.value.split("");
+
+            if (undoData.length == 0) {
+                console.log("reach the end");
+                showDiv.style.background = "red";
+                showDiv.style.visibility = "visible"
+                showDiv.textContent = "Nothing to Add !"
+                return;
+            }
+
+            data.push(undoData.pop());
+            input.value = data.join("");
+        }
+
+        function reset() {
+            undoData = [];
+            input.value = "";
+
+            showDiv.style.background = "greenyellow";
+                showDiv.style.visibility = "visible"
+                showDiv.textContent = "Cleared !"
+        }
+    </script>
+
+</body>
+
+</html>

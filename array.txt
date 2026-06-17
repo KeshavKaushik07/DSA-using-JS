@@ -1,0 +1,23 @@
+Time Complexity
+
+traversal -- O(n)
+
+insertion -- O(n)
+
+deletion -- O(n)
+
+accessing -- O(1)
+
+searching -- 
+            if sorted then O(log n) -- binary search
+
+            else O(n) -- liner search
+
+updating -- O(1)
+
+sorting -- O(n log n)
+
+merging -- O(n + m) array n + array m 
+
+
+
